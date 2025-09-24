@@ -1,35 +1,51 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import "./App.css";
+import { Frutas } from "./componentes/Frutas";
+import { ListaAnimales } from "./componentes/ListaAnimales";
+import { DiaSemana } from "./componentes/DiasSemana";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const animales = [
+    {
+      nombre: "Perro",
+      imagen: "https://www.purina.es/sites/default/files/styles/ttt_image_510/public/2024-02/sitesdefaultfilesstylessquare_medium_440x440public2022-09Chihuahua20smooth20coat.jpg?itok=DhL3hLh6",
+    },
+    {
+      nombre: "Gato",
+      imagen: "https://unamglobal.unam.mx/wp-content/uploads/2025/08/GATO_UNAM-1024x768.jpg",
+    },
+    {
+      nombre: "Mono",
+      imagen: "https://monkeyworlds.com/wp-content/uploads/human-monkey.webp",
+    },
+  ];
+
+  const frutas = ["Manzana", "Pera", "Plátano"];
+
+  const dias = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <h1>Lista de Animales</h1>
+      {animales.map(function (animal) {
+        return <ListaAnimales imagen={animal.imagen} nombre={animal.nombre} />;
+      })}
+
+      <h2>Lista de Frutas</h2>
+      <ul>
+        {frutas.map(function (fruta) {
+          return <Frutas nombre={fruta} />;
+        })}
+      </ul>
+
+      <h1>Lista de Días de la Semana</h1>
+      <ul>
+        {dias.map(function (dia) {
+          return <DiaSemana nombre={dia} />;
+        })}
+      </ul>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
+
